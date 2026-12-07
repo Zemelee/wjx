@@ -7,7 +7,6 @@ from threading import Thread
 import time
 from typing import List
 
-import numpy
 import requests
 from selenium import webdriver
 from selenium.webdriver.remote.webdriver import WebDriver
@@ -158,7 +157,7 @@ def vacant(driver: WebDriver, current, index):
     content = texts[index]
     # 对应填空题概率参数
     p = texts_prob[index]
-    text_index = numpy.random.choice(a=numpy.arange(0, len(p)), p=p)
+    text_index = random.choices(range(len(p)), weights=p, k=1)[0]
     driver.find_element(By.CSS_SELECTOR, f"#q{current}").send_keys(content[text_index])
 
 
@@ -173,7 +172,7 @@ def single(driver: WebDriver, current, index):
         assert len(p) == len(
             a
         ), f"第{current}题参数长度：{len(p)},选项长度{len(a)},不一致！"
-        r = numpy.random.choice(a=numpy.arange(1, len(a) + 1), p=p)
+        r = random.choices(range(1, len(a) + 1), weights=p, k=1)[0]
     driver.find_element(
         By.CSS_SELECTOR, f"#div{current} > div.ui-controlgroup > div:nth-child({r})"
     ).click()
@@ -189,7 +188,7 @@ def droplist(driver: WebDriver, current, index):
         By.XPATH, f"//*[@id='select2-q{current}-results']/li"
     )
     p = droplist_prob[index]  # 对应概率
-    r = numpy.random.choice(a=numpy.arange(1, len(options)), p=p)
+    r = random.choices(range(1, len(options)), weights=p, k=1)[0]
     driver.find_element(
         By.XPATH, f"//*[@id='select2-q{current}-results']/li[{r + 1}]"
     ).click()
@@ -205,9 +204,7 @@ def multiple(driver: WebDriver, current, index):
     while sum(mul_list) <= 1:
         mul_list = []
         for item in p:
-            a = numpy.random.choice(
-                a=numpy.arange(0, 2), p=[1 - (item / 100), item / 100]
-            )
+            a = random.choices([0, 1], weights=[1 - (item / 100), item / 100], k=1)[0]
             mul_list.append(a)
     # 依次点击
     for index, item in enumerate(mul_list):
@@ -234,7 +231,7 @@ def matrix(driver: WebDriver, current, index):
         if p == -1:
             opt = random.randint(2, len(b))
         else:
-            opt = numpy.random.choice(a=numpy.arange(2, len(b) + 1), p=p)
+            opt = random.choices(range(2, len(b) + 1), weights=p, k=1)[0]
         driver.find_element(
             By.CSS_SELECTOR, f"#drv{current}_{i} > td:nth-child({opt})"
         ).click()
@@ -261,7 +258,7 @@ def scale(driver: WebDriver, current, index):
     if p == -1:
         b = random.randint(1, len(a))
     else:
-        b = numpy.random.choice(a=numpy.arange(1, len(a) + 1), p=p)
+        b = random.choices(range(1, len(a) + 1), weights=p, k=1)[0]
     driver.find_element(
         By.CSS_SELECTOR, f"#div{current} > div.scale-div > div > ul > li:nth-child({b})"
     ).click()
@@ -410,6 +407,8 @@ if __name__ == "__main__":
     fail_threshold = target_num / 4 + 1
     cur_num = 0  # 已提交份数
     cur_fail = 0  # 已失败次数
+    num_threads = 2  # 窗口数量
+    
     lock = threading.Lock()
     use_ip = False
     stop = False
@@ -418,7 +417,6 @@ if __name__ == "__main__":
         use_ip = True
     else:
         print("IP设置失败, 将使用本机ip填写")
-    num_threads = 2  # 窗口数量
     threads: list[Thread] = []
     # 创建并启动线程
     for i in range(num_threads):
@@ -436,5 +434,4 @@ if __name__ == "__main__":
     总结,你需要修改的有: 1 每个题的比例参数(必改)  2 问卷链接(必改)  3 ip链接(可选)  4 浏览器窗口数量(可选)
     有疑问可以加qq群喔: 774326264 || 427847187 || 850281779 || 931614446 || 635866083; 
     虽然我不一定回hhh, 但是群友们不一定不回
-    Presented by 鐘
 """

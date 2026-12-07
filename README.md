@@ -13,14 +13,6 @@
 - ✅ **选项比例定制**：每道题目可自定义选择比例，假装自己是个真实用户；
 - ✅ **多窗口并发**：支持多个浏览器窗口同时运行，填得快点不至于太无聊。
 
-## 📢 IP 切换
-
-[![IPWO](./assets/poster.png)](https://www.ipwo.net/?ref=githubwjx)
-
-[IPWO](https://www.ipwo.net/?ref=githubwjx) 提供全球住宅代理 IP 资源，支持灵活的 IP 配置与多地区网络环境选择，可用于自动化测试、网页访问及相关数据采集场景。
-为开发者提供便捷的代理接入方式，满足不同项目对网络环境和 IP 资源的使用需求。
-支持http/https/socks5协议，[提供免费测试](https://www.ipwo.net/?ref=githubwjx)。折扣码"0204"。
-
 ## 🛠️ 功能特色  
 
 | 功能               | 描述                                                                 |
@@ -102,7 +94,7 @@ python wjx2.py
 | ...            | ... ✅                      |
 
 支持数据录入问卷星，附分析指标报告，全程匹配你的研究假设！  
-需求咨询：加入下方QQ群 → 私聊管理员，或者[进入链接](http://sugarblack.top/#/home/about)点击"联系管理 --> 微信"即可。
+需求咨询：加入下方QQ群 → 私聊管理员，或者[进入链接](http://sugarblack.top/user)点击"联系管理 --> 微信"即可。
 
 
 ## 💬 加入交流群  
@@ -135,7 +127,7 @@ python wjx2.py
 
 公众号：[做实验的研究牲](https://mp.weixin.qq.com/s/iluh6THakUs8ygbphwVJ1Q)
 
-🎉 **感谢使用，祝你问卷轻松过百份，老板看了都感动！**
+
 
 最后的最后，不想看代码？那你也可以试试这个网站：
 🔗 [速填通 - 注册送额度](http://sugarblack.top)。图形界面操作，适合不想折腾的朋友。
