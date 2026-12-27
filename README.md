@@ -38,7 +38,6 @@
 
 ```bash
 pip3 install requests -i https://pypi.tuna.tsinghua.edu.cn/simple # 用于网络请求
-pip3 install numpy -i https://pypi.tuna.tsinghua.edu.cn/simple # 用于比例计算
 pip3 install selenium -i https://pypi.tuna.tsinghua.edu.cn/simple # 浏览器自动化核心
 ```
 
@@ -73,8 +72,7 @@ python wjx2.py
 
 不想看代码？那你也可以试试这个网站：
 🔗 [速填通 - 注册送额度](http://sugarblack.top)  
-图形界面操作，适合不想折腾的朋友。
-![q11e](./assets/q11e.gif)
+
 
 
 ## 📈 数据分析&模拟数据服务

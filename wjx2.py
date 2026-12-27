@@ -28,7 +28,7 @@ from selenium.webdriver.common.by import By
     并将chromeDriver放在python安装目录下，以便和selenium配套使用，准备工作做好即可直接运行
     按要求填写比例值并替换成自己的问卷链接即可运行你的问卷。
     虽然但是！！！即使正确填写概率值，不保证100%成功运行，因为代码再强大也强大不过问卷星的灵活性，别问我怎么知道的，都是泪
-    如果有疑问可以进群提问，或者直接通过代填网 http://sugarblack.top 直接填问卷
+    如果有疑问可以进群提问，或者直接通过 http://sugarblack.top 模拟问卷问卷
 """
 
 """
@@ -49,7 +49,7 @@ def zanip():
 
 
 # 示例问卷,试运行结束后,需要改成你的问卷地址
-# 一个可以代填问卷星的网站： http://sugarblack.top
+# 一个可以模拟优质问卷数据的网站： http://sugarblack.top
 url = "https://www.wjx.cn/vm/OM6GYNV.aspx#"
 
 """
@@ -358,7 +358,6 @@ def run(xx, yy):
         driver = webdriver.Chrome(options=option)
         driver.set_window_size(550, 650)
         driver.set_window_position(x=xx, y=yy)
-        # 有学过 vue2 的吗, Object.defineProperty 这个 api 是不是很眼熟啊哈哈哈
         driver.execute_cdp_cmd(
             "Page.addScriptToEvaluateOnNewDocument",
             {
@@ -401,9 +400,9 @@ def run(xx, yy):
 
 # 多线程执行run函数
 if __name__ == "__main__":
-    # 一个可以代填问卷星的网站： http://sugarblack.top
+    # 一个可以模拟优质问卷数据的网站： http://sugarblack.top
     target_num = 3  # 目标份数
-    # 失败阈值，数值可自行修改为固定整数
+    # 失败阈值，数值可自行修改为固定整数, 默认为成功数量的四分之一 + 1
     fail_threshold = target_num / 4 + 1
     cur_num = 0  # 已提交份数
     cur_fail = 0  # 已失败次数
@@ -432,6 +431,4 @@ if __name__ == "__main__":
 
 """
     总结,你需要修改的有: 1 每个题的比例参数(必改)  2 问卷链接(必改)  3 ip链接(可选)  4 浏览器窗口数量(可选)
-    有疑问可以加qq群喔: 774326264 || 427847187 || 850281779 || 931614446 || 635866083; 
-    虽然我不一定回hhh, 但是群友们不一定不回
 """
